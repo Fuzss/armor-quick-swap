@@ -2,6 +2,7 @@ package fuzs.armorquickswap.common.client.handler;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import fuzs.puzzleslib.common.api.event.v1.core.EventResult;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -20,7 +21,8 @@ public class InventoryArmorClickHandler {
             return EventResult.PASS;
         }
 
-        Slot hoveredSlot = screen.getHoveredSlot(mouseButtonEvent.x(), mouseButtonEvent.y());
+        SlotWidget hoveredSlotWidget = screen.getHoveredSlot();
+        Slot hoveredSlot = hoveredSlotWidget != null ? hoveredSlotWidget.slot() : null;
         if (hoveredSlot != null) {
             ItemStack itemStack = hoveredSlot.getItem();
             if (itemStack.has(DataComponents.EQUIPPABLE) && !itemStack.isStackable()) {
